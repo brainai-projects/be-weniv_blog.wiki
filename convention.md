@@ -104,10 +104,6 @@ def test_user_creation(self):
     self.assertEqual(user.username, "testuser")
 ```
 
-# Django Mini Project Convention Guide
-
-[이전 섹션 1, 2 동일...]
-
 ## 3. Git 관리 가이드
 
 ### 3.1 브랜치 전략
