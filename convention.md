@@ -1,49 +1,38 @@
-Django Mini Project Convention Guide
-1. Visual Studio Code 필수 확장 프로그램
-1.1 Python 개발 필수 확장
+# Django Mini Project Convention Guide
 
-Python (Microsoft): Python 언어 지원
+## 1. Visual Studio Code 필수 확장 프로그램
 
-코드 자동 완성, 린팅, 디버깅 등 기본 기능 제공
-IntelliSense 지원으로 더 나은 코드 작성 경험
+### 1.1 Python 개발 필수 확장
+- **Python (Microsoft)**: Python 언어 지원
+  - 코드 자동 완성, 린팅, 디버깅 등 기본 기능 제공
+  - IntelliSense 지원으로 더 나은 코드 작성 경험
 
+- **Pylance**: Python 언어 서버
+  - 향상된 타입 검사
+  - 더 빠른 자동 완성과 코드 네비게이션
 
-Pylance: Python 언어 서버
+- **Django (Baptiste Darthenay)**: Django 템플릿 지원
+  - Django 템플릿 문법 하이라이팅
+  - Django 특화 스니펫 제공
 
-향상된 타입 검사
-더 빠른 자동 완성과 코드 네비게이션
+### 1.2 코드 품질 관리 확장
+- **Prettier**: 코드 포매터
+  - HTML, CSS, JavaScript 코드 자동 정렬
+  - 일관된 코드 스타일 유지
 
+- **Black Formatter**: Python 코드 포매터
+  - PEP 8 기반의 자동 코드 포매팅
+  - 팀 전체의 일관된 코드 스타일 보장
 
-Django (Baptiste Darthenay): Django 템플릿 지원
+## 2. Python 코딩 스타일 가이드
 
-Django 템플릿 문법 하이라이팅
-Django 특화 스니펫 제공
+### 2.1 기본 규칙
+- PEP 8 스타일 가이드를 기본으로 준수
+- Black 포매터를 사용하여 자동 포매팅 적용
 
-
-
-1.2 코드 품질 관리 확장
-
-Prettier: 코드 포매터
-
-HTML, CSS, JavaScript 코드 자동 정렬
-일관된 코드 스타일 유지
-
-
-Black Formatter: Python 코드 포매터
-
-PEP 8 기반의 자동 코드 포매팅
-팀 전체의 일관된 코드 스타일 보장
-
-
-
-2. Python 코딩 스타일 가이드
-2.1 기본 규칙
-
-PEP 8 스타일 가이드를 기본으로 준수
-Black 포매터를 사용하여 자동 포매팅 적용
-
-2.2 네이밍 컨벤션
-pythonCopy# 클래스명: PascalCase
+### 2.2 네이밍 컨벤션
+```python
+# 클래스명: PascalCase
 class UserProfile:
     pass
 
@@ -56,15 +45,17 @@ user_name = "John Doe"
 
 # 상수: 대문자 snake_case
 MAX_LENGTH = 100
-2.3 들여쓰기와 공백
+```
 
-들여쓰기: 4칸 스페이스 사용
-최대 줄 길이: 88자 (Black 기본값)
-함수/클래스 정의 사이: 2줄 공백
-클래스 내 메소드 사이: 1줄 공백
+### 2.3 들여쓰기와 공백
+- 들여쓰기: 4칸 스페이스 사용
+- 최대 줄 길이: 88자 (Black 기본값)
+- 함수/클래스 정의 사이: 2줄 공백
+- 클래스 내 메소드 사이: 1줄 공백
 
-2.4 Import 규칙
-pythonCopy# 표준 라이브러리
+### 2.4 Import 규칙
+```python
+# 표준 라이브러리
 import os
 import sys
 
@@ -76,8 +67,11 @@ from django.http import HttpResponse
 # 로컬 어플리케이션
 from .models import User
 from .forms import UserForm
-2.5 주석 작성
-pythonCopydef calculate_total(items):
+```
+
+### 2.5 주석 작성
+```python
+def calculate_total(items):
     """
     주어진 아이템들의 총합을 계산합니다.
 
@@ -88,33 +82,124 @@ pythonCopydef calculate_total(items):
         float: 계산된 총합
     """
     return sum(items)
-2.6 Django 특화 규칙
+```
 
-모델 필드 정의 순서:
+### 2.6 Django 특화 규칙
+- 모델 필드 정의 순서:
+  1. Relations
+  2. Choices
+  3. Database fields
+  4. Custom fields
+- URL 패턴 이름: `앱이름:기능이름`
+- 템플릿 경로: `앱이름/템플릿종류_기능이름.html`
 
-Relations
-Choices
-Database fields
-Custom fields
-
-
-URL 패턴 이름: 앱이름:기능이름
-템플릿 경로: 앱이름/템플릿종류_기능이름.html
-
-2.7 테스트 코드 규칙
-pythonCopydef test_user_creation(self):
+### 2.7 테스트 코드 규칙
+```python
+def test_user_creation(self):
     """유저 생성 테스트"""
     user = User.objects.create(
         username="testuser",
         email="test@example.com"
     )
     self.assertEqual(user.username, "testuser")
+```
 
+# Django Mini Project Convention Guide
+
+[이전 섹션 1, 2 동일...]
+
+## 3. Git 관리 가이드
+
+### 3.1 브랜치 전략
+- **main**: 제품 출시 브랜치
+- **develop**: 개발 중인 브랜치
+- **feature/**: 기능 개발 브랜치
+  - 예: `feature/login`, `feature/board`
+- **hotfix/**: 긴급 버그 수정 브랜치
+  - 예: `hotfix/login-error`
+
+### 3.2 Git 커밋 메시지 컨벤션
+```
 [타입] 제목
 
 본문
 
 꼬리말
+```
 
+#### 커밋 타입
+- ✨ `feat`: 새로운 기능 추가
+- 🐛 `fix`: 버그 수정
+- 💄 `style`: 코드 스타일 수정 (공백, 세미콜론 등)
+- 📝 `docs`: 문서 수정
+- ♻️ `refactor`: 코드 리팩토링
+- ✅ `test`: 테스트 코드 추가/수정
+- 📦 `chore`: 빌드, 패키지 매니저 설정
 
+#### 예시
+```
+[feat] 로그인 기능 구현
 
+- OAuth2.0을 이용한 소셜 로그인 구현
+- 로그인 후 JWT 토큰 발급 기능 추가
+
+Resolves: #123
+See also: #456
+```
+
+### 3.3 Git 이모지 가이드
+| 이모지 | 코드 | 설명 |
+|--------|------|------|
+| ✨ | `:sparkles:` | 새 기능 |
+| 🐛 | `:bug:` | 버그 수정 |
+| 📝 | `:memo:` | 문서 추가/수정 |
+| ♻️ | `:recycle:` | 코드 리팩토링 |
+| 🎨 | `:art:` | 코드 구조/형태 개선 |
+| ⚡️ | `:zap:` | 성능 개선 |
+| 🔧 | `:wrench:` | 구성 파일 수정 |
+| 🔥 | `:fire:` | 코드/파일 삭제 |
+| ✅ | `:white_check_mark:` | 테스트 추가/수정 |
+
+### 3.4 Pull Request 가이드
+#### PR 제목 형식
+```
+[타입] 작업내용 #이슈번호
+```
+
+#### PR 본문 템플릿
+```markdown
+## 작업 내용
+- 구현 내용 요약
+- 스크린샷 (UI 변경시)
+
+## 테스트 체크리스트
+- [ ] 테스트1
+- [ ] 테스트2
+
+## 참고 사항
+- 리뷰어가 알아야 할 내용
+```
+
+### 3.5 Git 작업 프로세스
+1. 이슈 생성
+2. 작업 브랜치 생성
+   ```bash
+   git checkout -b feature/login
+   ```
+3. 작업 후 커밋
+   ```bash
+   git add .
+   git commit -m "[feat] 로그인 기능 구현"
+   ```
+4. 원격 저장소에 푸시
+   ```bash
+   git push origin feature/login
+   ```
+5. PR 생성 및 코드 리뷰
+6. 승인 후 머지
+
+### 3.6 Git 커밋 시 주의사항
+- 하나의 커밋은 하나의 논리적 변경사항만 포함
+- 빌드 오류가 없는 상태에서만 커밋
+- 민감한 정보(API 키, 비밀번호 등) 커밋 금지
+- `.gitignore` 파일 관리 철저
