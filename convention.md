@@ -103,6 +103,116 @@ def test_user_creation(self):
     )
     self.assertEqual(user.username, "testuser")
 ```
+# Black Formatter 가이드
+
+## 1. Black 소개
+Black은 "타협하지 않는(uncompromising)" Python 코드 포매터입니다. 코드를 일관된 스타일로 자동 변환하여 팀 전체의 코드 스타일을 통일시켜줍니다.
+
+## 2. 설치 방법
+```bash
+# pip를 이용한 설치
+pip install black
+
+# poetry를 이용한 설치
+poetry add black --dev
+```
+
+## 3. 주요 특징
+- 최대 줄 길이 88자 (기본값)
+- 문자열은 큰따옴표로 통일
+- 들여쓰기는 4칸 스페이스
+- 함수/클래스 사이 2줄 공백
+- PEP 8 기반 스타일
+
+## 4. 사용 예시
+
+### 4.1 포매팅 전 코드
+```python
+def hello_world   (    x,y   ):
+    if x    ==1: return 'Hello!'
+    
+    return """
+        Multi-line 
+        string
+        """
+
+def another_function(x,y,z=None,):
+    return {'x':x,'y':y,'z':z}
+```
+
+### 4.2 포매팅 후 코드
+```python
+def hello_world(x, y):
+    if x == 1:
+        return "Hello!"
+
+    return """
+        Multi-line 
+        string
+        """
+
+
+def another_function(x, y, z=None):
+    return {"x": x, "y": y, "z": z}
+```
+
+## 5. 설정 방법
+
+### 5.1 pyproject.toml 설정
+```toml
+[tool.black]
+line-length = 88
+target-version = ['py37']
+include = '\.pyi?$'
+extend-exclude = '''
+# A regex preceded with ^/ will apply only to files and directories
+# in the root of the project.
+^/foo.py  # exclude a file named foo.py in the root of the project
+'''
+```
+
+### 5.2 VSCode 설정
+```json
+{
+    "python.formatting.provider": "black",
+    "editor.formatOnSave": true,
+    "python.formatting.blackArgs": [
+        "--line-length",
+        "88"
+    ]
+}
+```
+
+## 6. 명령어 사용법
+```bash
+# 단일 파일 포매팅
+black file.py
+
+# 디렉토리 전체 포매팅
+black .
+
+# 변경 사항 미리보기
+black --diff file.py
+
+# 특정 줄 길이 지정
+black --line-length 100 file.py
+```
+
+## 7. 주의사항
+- Black은 코드를 수정하기 전에 백업을 권장
+- Git과 함께 사용할 때는 커밋 전에 포매팅 권장
+- 프로젝트 전체에 일괄 적용 시 주의 필요
+- 일부 코드는 의도적으로 포매팅을 피해야 할 수 있음
+
+## 8. Black 무시하기
+```python
+# fmt: off
+my_list = [
+    1,    2,
+    3,    4,
+]
+# fmt: on
+```
 
 ## 3. Git 관리 가이드
 
